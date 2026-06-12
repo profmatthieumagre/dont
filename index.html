@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le DONT en Anglais — CPGE Anglais</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f2eb;--bg2:#edeae0;--ink:#1a1814;--ink2:#4a4640;--ink3:#8a8480;--accent:#c8411a;--accent2:#e8631e;--gold:#b8890a;--green:#2a7a4a;--blue:#1a4a8a;--purple:#6a3a8a;--teal:#1a7a6a;--orange:#c87010;--card:#faf8f4;--border:#d8d4ca}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.65}
+  nav{background:var(--ink);padding:0 1.5rem;display:flex;align-items:center;gap:1.5rem;height:52px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  nav .logo{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--accent2);white-space:nowrap}
+  nav .nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+  nav a.nav-link{color:#c8c4bc;text-decoration:none;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 .75rem;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+  nav a.nav-link:hover{color:#fff;border-bottom-color:var(--accent2)}
+  nav a.nav-link.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+  .hero{background:var(--ink);color:#f5f2eb;padding:3.5rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,65,26,.04) 40px,rgba(200,65,26,.04) 41px)}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4.5vw,3rem);margin-bottom:.4rem;position:relative}
+  .hero h1 em{font-style:italic;color:var(--accent2)}
+  .hero .sub{color:#a8a49c;font-size:.9rem;max-width:620px;margin:.5rem auto 0;position:relative}
+  .hero .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:2px;margin-bottom:.8rem;position:relative}
+
+  .container{max-width:960px;margin:0 auto;padding:2rem 1.5rem 4rem}
+  .module-tabs{display:flex;gap:.4rem;margin-bottom:2rem;flex-wrap:wrap}
+  .module-tab{padding:.45rem 1rem;border:2px solid var(--border);background:var(--card);border-radius:4px;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--ink2);transition:all .2s}
+  .module-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .module-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .module-panel{display:none}
+  .module-panel.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .section-header{margin-bottom:1.4rem}
+  .section-header .eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
+  .section-header h2{font-family:'DM Serif Display',serif;font-size:1.7rem;line-height:1.2}
+  .section-header p{color:var(--ink2);margin-top:.4rem;font-size:.9rem}
+
+  .explain-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;padding:1.3rem 1.5rem;margin-bottom:1.1rem}
+  .explain-card.blue{border-left-color:var(--blue)}
+  .explain-card.green{border-left-color:var(--green)}
+  .explain-card.purple{border-left-color:var(--purple)}
+  .explain-card.orange{border-left-color:var(--orange)}
+  .explain-card.teal{border-left-color:var(--teal)}
+  .explain-card h3{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+  .num{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;color:#fff}
+  .num.red{background:var(--accent)}.num.blue{background:var(--blue)}.num.green{background:var(--green)}.num.purple{background:var(--purple)}.num.teal{background:var(--teal)}.num.orange{background:var(--orange)}
+  .explain-card p,.explain-card .ex{color:var(--ink2);font-size:.9rem;margin-top:.35rem;line-height:1.9}
+  .explain-card .ex em{color:var(--ink3);font-style:italic}
+  .explain-card .ex strong{color:var(--blue);font-family:'JetBrains Mono',monospace;font-size:.87rem}
+
+  /* FONCTION CARDS — 4 cas de dont */
+  .fonc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1.2rem 0 2rem}
+  .fonc-card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .fonc-card .fc-head{padding:.65rem 1rem;color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.06em}
+  .fonc-card .fc-en{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;display:block;margin:.2rem 0 .1rem}
+  .fonc-card .fc-body{padding:.9rem 1rem;font-size:.84rem}
+  .fonc-card .fc-rule{color:var(--ink2);margin-bottom:.5rem;line-height:1.55}
+  .fonc-card .fc-fr{background:var(--bg2);border-radius:4px;padding:.35rem .6rem;font-size:.81rem;font-style:italic;color:var(--ink3);margin-bottom:.3rem;line-height:1.5;border-left:2px solid var(--border)}
+  .fonc-card .fc-en-ex{background:#eef4ff;border-radius:4px;padding:.35rem .6rem;font-size:.81rem;font-style:italic;color:var(--blue);border-left:2px solid var(--blue);line-height:1.5}
+  .fc1 .fc-head{background:var(--blue)}
+  .fc2 .fc-head{background:var(--green)}
+  .fc3 .fc-head{background:var(--purple)}
+  .fc4 .fc-head{background:var(--orange)}
+  @media(max-width:560px){.fonc-grid{grid-template-columns:1fr}}
+
+  /* PHRASES TABLE */
+  .phrases-list{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:1.2rem 0 2rem}
+  .phrase-item{display:grid;grid-template-columns:40px 1fr auto;gap:.8rem;padding:.85rem 1rem;border-bottom:1px solid var(--border);align-items:start}
+  .phrase-item:last-child{border-bottom:none}
+  .phrase-item:nth-child(even){background:var(--bg2)}
+  .phrase-num{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;color:var(--ink3);padding-top:.05rem}
+  .phrase-fr{font-size:.87rem;color:var(--ink2);line-height:1.6}
+  .phrase-fr .dont{font-weight:700;color:var(--accent);text-decoration:underline;text-decoration-style:dotted}
+  .phrase-badge{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.18rem .5rem;border-radius:3px;white-space:nowrap;flex-shrink:0;margin-top:.1rem}
+  .pb-whose{background:#eef4ff;color:var(--blue)}
+  .pb-prep{background:#f0fff8;color:var(--green)}
+  .pb-ofwhich{background:#f8f0ff;color:var(--purple)}
+  .pb-adj{background:#fff8f0;color:var(--orange)}
+
+  .tip-box{background:#fffbf0;border:1px solid #e8d080;border-left:4px solid var(--gold);border-radius:6px;padding:.9rem 1.2rem;margin:.9rem 0 1.4rem;font-size:.87rem;color:#5a4a10;display:flex;gap:.6rem;align-items:flex-start}
+  .warn-box{background:#fff5f0;border:1px solid #f0b090;border-left:4px solid var(--accent);border-radius:6px;padding:.9rem 1.2rem;margin:.9rem 0 1.4rem;font-size:.87rem;color:#5a2010;display:flex;gap:.6rem}
+  .tip-icon{font-size:1rem;flex-shrink:0;margin-top:.1rem}
+  .divider{border:none;border-top:2px solid var(--border);margin:2rem 0}
+
+  .exercise-block{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1.8rem}
+  .exercise-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:.8rem 1.3rem;display:flex;align-items:center;gap:.7rem}
+  .exercise-header .step-badge{background:var(--blue);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:3px}
+  .exercise-header h4{font-size:.88rem;font-weight:700}
+  .exercise-body{padding:1.3rem}
+  .quiz-item{margin-bottom:1.3rem;padding-bottom:1.3rem;border-bottom:1px solid var(--border)}
+  .quiz-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .quiz-item .q-num{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:.25rem}
+  .quiz-item .q-text{font-size:.9rem;color:var(--ink);margin-bottom:.45rem;line-height:1.55}
+  .quiz-item .q-hint{font-size:.76rem;color:var(--ink3);font-style:italic;margin-bottom:.5rem}
+  .mcq-options{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.45rem}
+  .mcq-opt{display:flex;align-items:flex-start;gap:.55rem;padding:.45rem .85rem;border:2px solid var(--border);border-radius:4px;cursor:pointer;transition:all .2s;font-size:.86rem;color:var(--ink2);background:var(--bg);line-height:1.4}
+  .mcq-opt:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+  .mcq-opt.selected{border-color:var(--accent);background:#fff5f2;color:var(--accent)}
+  .mcq-opt.correct{border-color:var(--green);background:#f0fff4;color:var(--green)}
+  .mcq-opt.incorrect{border-color:#c0392b;background:#fff5f5;color:#c0392b}
+  .theme-input{width:100%;border:2px solid var(--border);border-radius:4px;padding:.55rem .75rem;font-family:'JetBrains Mono',monospace;font-size:.83rem;color:var(--ink);background:var(--bg);resize:vertical;min-height:52px;outline:none;transition:border-color .2s;line-height:1.5}
+  .theme-input:focus{border-color:var(--accent)}
+  .feedback{margin-top:.4rem;font-size:.8rem;padding:.35rem .75rem;border-radius:4px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#f0fff4;color:#2a7a4a;border-left:3px solid var(--green)}
+  .feedback.ko{background:#fff5f5;color:#c0392b;border-left:3px solid #c0392b}
+  .feedback .al{font-weight:700}
+  .btn{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem 1.2rem;border-radius:4px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;transition:all .2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;border:2px solid var(--border);color:var(--ink2)}
+  .btn-ghost:hover{border-color:var(--ink2);color:var(--ink)}
+  .btn-group{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+  .score-block{text-align:center;padding:1.3rem;border-top:1px solid var(--border);display:none}
+  .score-block.show{display:block}
+  .score-number{font-family:'DM Serif Display',serif;font-size:2.8rem;color:var(--accent);line-height:1}
+  .score-label{font-size:.82rem;color:var(--ink3);margin-top:.25rem}
+  .score-msg{font-size:.9rem;font-weight:700;margin-top:.4rem}
+  .module-nav{display:flex;justify-content:space-between;margin-top:2rem;gap:1rem}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">CPGE Anglais</div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" onclick="showMod('cours',this)">① Le DONT</a>
+    <a href="#" class="nav-link" onclick="showMod('phrases',this)">② Les phrases</a>
+    <a href="#" class="nav-link" onclick="showMod('exercices',this)">③ Exercices</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">Thème grammatical — Point de langue</div>
+  <h1>Traduire <em>« dont »</em> en anglais</h1>
+  <p class="sub">4 fonctions · whose · which/that + préposition · of which/whom · 20 phrases thème avec références anglo-saxones</p>
+</div>
+
+<div class="container">
+<div class="module-tabs">
+  <button class="module-tab active" onclick="showMod('cours',this)">① Le DONT — cours</button>
+  <button class="module-tab" onclick="showMod('phrases',this)">② Les 20 phrases</button>
+  <button class="module-tab" onclick="showMod('exercices',this)">③ Exercices</button>
+</div>
+
+<!-- ═══ MODULE 1 — COURS ══════════════════════════════════ -->
+<div id="mod-cours" class="module-panel active">
+  <div class="section-header">
+    <div class="eyebrow">Module 1 — Point de langue</div>
+    <h2>Les 4 fonctions de « dont » et leurs traductions</h2>
+    <p>En français, <em>dont</em> est un pronom relatif qui remplace un complément introduit par <strong>de</strong>. En anglais, il n'y a pas d'équivalent unique — la traduction dépend entièrement de la fonction grammaticale de <em>dont</em> dans la phrase.</p>
+  </div>
+
+  <div class="explain-card">
+    <h3><span class="num red">!</span> Le principe central</h3>
+    <p>Avant de traduire <em>dont</em>, il faut identifier ce qu'il remplace dans la phrase française. La question à poser : <strong>quel est le verbe, le nom ou l'adjectif qui se construit avec « de » ?</strong></p>
+    <div class="ex">
+      <em>Le rapport <strong>dont</strong> il parle</em> → parler <strong>de</strong> quelque chose → <strong>of which / about which</strong> ou <strong>that he talks about</strong><br>
+      <em>L'auteur <strong>dont</strong> le roman est célèbre</em> → le roman <strong>de</strong> l'auteur (possession) → <strong>whose</strong><br>
+      <em>Les candidats <strong>dont</strong> cinq ont démissionné</em> → cinq <strong>d'entre eux</strong> → <strong>of whom / of which</strong>
+    </div>
+  </div>
+
+  <div class="fonc-grid">
+    <div class="fonc-card fc1">
+      <div class="fc-head">
+        CAS 1 — Possession / complément du nom<br>
+        <span class="fc-en">WHOSE</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-rule"><em>dont</em> = <em>de + nom</em> qui indique une possession ou une appartenance. En anglais : <strong>whose</strong> + nom (sans article défini).</div>
+        <div class="fc-fr">La popularité <u>dont</u> jouit encore Boris Johnson…<br>→ Boris Johnson, <u>whose</u> popularity…</div>
+        <div class="fc-en-ex">The Prime Minister <strong>whose</strong> resignation shocked the party…<br>A policy <strong>whose</strong> effects are still felt today…</div>
+      </div>
+    </div>
+    <div class="fonc-card fc2">
+      <div class="fc-head">
+        CAS 2 — Complément d'un verbe (parler de, avoir besoin de…)<br>
+        <span class="fc-en">WHICH/THAT + PREP. À LA FIN</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-rule">Le verbe se construit avec <em>de</em> en français. En anglais, on place la préposition EN FIN de proposition relative. En registre soutenu : préposition + which/whom.</div>
+        <div class="fc-fr">Les réformes <u>dont</u> le gouvernement a besoin…<br>→ The reforms <u>that</u> the government needs…</div>
+        <div class="fc-en-ex">The reforms <strong>that</strong> the government needs…<br>The issues <strong>which</strong> the report deals <strong>with</strong>…</div>
+      </div>
+    </div>
+    <div class="fonc-card fc3">
+      <div class="fc-head">
+        CAS 3 — Parmi lesquels (dont cinq, dont plusieurs…)<br>
+        <span class="fc-en">OF WHICH / OF WHOM</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-rule"><em>dont</em> exprime une relation de partie à tout. Toujours en début de proposition en anglais, jamais en fin.</div>
+        <div class="fc-fr">Les vingt candidats <u>dont</u> cinq seulement dépassaient 5%…<br>→ …<u>of whom</u> only five exceeded 5%…</div>
+        <div class="fc-en-ex">The thirty senators, <strong>of whom</strong> ten voted against…<br>Several proposals, <strong>of which</strong> three were rejected…</div>
+      </div>
+    </div>
+    <div class="fonc-card fc4">
+      <div class="fc-head">
+        CAS 4 — Complément d'un adjectif (fier de, satisfait de…)<br>
+        <span class="fc-en">WHICH/THAT + ADJ. + PREP.</span>
+      </div>
+      <div class="fc-body">
+        <div class="fc-rule">L'adjectif se construit avec <em>de</em> en français. En anglais, l'adjectif garde sa préposition en fin de proposition.</div>
+        <div class="fc-fr">La stabilité <u>dont</u> les électeurs étaient fiers…<br>→ The stability <u>that</u> voters were proud <u>of</u>…</div>
+        <div class="fc-en-ex">The results <strong>that</strong> the government was proud <strong>of</strong>…<br>The achievements <strong>of which</strong> the party was most proud…</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <span class="tip-icon">⚠️</span>
+    <div><strong>Les deux pièges classiques :</strong><br><br>
+    ① <strong>Calquer <em>dont</em> sur <em>of which</em> systématiquement</strong><br>
+    ❌ <em>The Prime Minister of which the popularity is still high…</em><br>
+    ✅ <em>The Prime Minister whose popularity is still high…</em><br><br>
+    ② <strong>Oublier la préposition finale</strong><br>
+    ❌ <em>The reforms that the government needs of…</em><br>
+    ✅ <em>The reforms that the government needs</em> (need = pas de préposition ici)<br>
+    ✅ <em>The issues that the report deals <strong>with</strong>…</em> (deal with → with reste)</div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <div><strong>Tableau de décision rapide :</strong><br><br>
+    <em>dont</em> = possession (le livre DE l'auteur) → <strong>whose</strong><br>
+    <em>dont</em> = verbe + de (parler DE, avoir besoin DE) → <strong>that/which</strong> + prep. finale<br>
+    <em>dont</em> = parmi lesquels (cinq D'entre eux) → <strong>of which / of whom</strong><br>
+    <em>dont</em> = adjectif + de (fier DE, satisfait DE) → <strong>that/which</strong> + adj. + prep. finale</div>
+  </div>
+
+  <div class="module-nav">
+    <span></span>
+    <button class="btn btn-primary" onclick="showMod('phrases',document.querySelectorAll('.module-tab')[1])">Suivant : Les 20 phrases →</button>
+  </div>
+</div>
+
+<!-- ═══ MODULE 2 — LES PHRASES ════════════════════════════ -->
+<div id="mod-phrases" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 2 — Support de thème</div>
+    <h2>Les 20 phrases — références anglo-saxones</h2>
+    <p>Les phrases originales portaient sur l'Amérique latine. Voici les mêmes structures grammaticales avec <em>dont</em>, réécrites avec des références britanniques, américaines ou canadiennes. Le badge indique la fonction de <em>dont</em> dans chaque phrase.</p>
+  </div>
+
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;font-size:.78rem;">
+    <span style="background:#eef4ff;color:var(--blue);padding:.15rem .5rem;border-radius:3px;font-weight:700">WHOSE = possession</span>
+    <span style="background:#f0fff8;color:var(--green);padding:.15rem .5rem;border-radius:3px;font-weight:700">V+DE = verbe + prép. finale</span>
+    <span style="background:#f8f0ff;color:var(--purple);padding:.15rem .5rem;border-radius:3px;font-weight:700">OF WHICH/WHOM = parmi lesquels</span>
+    <span style="background:#fff8f0;color:var(--orange);padding:.15rem .5rem;border-radius:3px;font-weight:700">ADJ+DE = adj. + prép. finale</span>
+  </div>
+
+  <div class="phrases-list">
+
+    <div class="phrase-item">
+      <span class="phrase-num">1</span>
+      <span class="phrase-fr">Les résultats <span class="dont">dont</span> se félicite le gouvernement britannique sont contestés par plusieurs think tanks indépendants.</span>
+      <span class="phrase-badge pb-prep">V+DE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">2</span>
+      <span class="phrase-fr">La prison de haute sécurité dans les cellules de laquelle sont détenus des membres présumés de réseaux criminels continue de susciter la controverse au Royaume-Uni.</span>
+      <span class="phrase-badge pb-prep">V+DE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">3</span>
+      <span class="phrase-fr">La popularité <span class="dont">dont</span> jouit encore Boris Johnson au sein d'une partie de l'électorat conservateur explique en partie les divisions du parti.</span>
+      <span class="phrase-badge pb-whose">WHOSE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">4</span>
+      <span class="phrase-fr">La politique sécuritaire grâce aux résultats de laquelle Rishi Sunak espérait consolider sa popularité n'a pas convaincu les électeurs lors des élections de 2024.</span>
+      <span class="phrase-badge pb-whose">WHOSE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">5</span>
+      <span class="phrase-fr">Les électeurs américains ont soutenu un programme politique <span class="dont">dont</span> les adversaires dénoncent les dérives autoritaires.</span>
+      <span class="phrase-badge pb-whose">WHOSE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">6</span>
+      <span class="phrase-fr">Les Britanniques étaient fiers de la stabilité institutionnelle <span class="dont">dont</span> le Royaume-Uni avait longtemps joui.</span>
+      <span class="phrase-badge pb-adj">ADJ+DE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">7</span>
+      <span class="phrase-fr">Le Royaume-Uni a enregistré une hausse de la criminalité urbaine <span class="dont">dont</span> les effets se font sentir jusque dans les zones résidentielles les plus aisées.</span>
+      <span class="phrase-badge pb-whose">WHOSE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">8</span>
+      <span class="phrase-fr">Keir Starmer a annoncé la construction de nouvelles infrastructures pénitentiaires <span class="dont">dont</span> le modèle s'inspire du système scandinave.</span>
+      <span class="phrase-badge pb-whose">WHOSE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">9</span>
+      <span class="phrase-fr">Les réformes <span class="dont">dont</span> le gouvernement travailliste a besoin pour redresser les finances publiques divisent profondément l'opinion.</span>
+      <span class="phrase-badge pb-prep">V+DE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">10</span>
+      <span class="phrase-fr">Les vingt candidats aux primaires républicaines <span class="dont">dont</span> cinq seulement dépassaient les 5% des intentions de vote ont participé au premier débat télévisé.</span>
+      <span class="phrase-badge pb-ofwhich">OF WHICH/WHOM</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">11</span>
+      <span class="phrase-fr">Les États-Unis traversent une période de polarisation politique <span class="dont">dont</span> les analystes ne cessent de parler depuis l'élection de 2016.</span>
+      <span class="phrase-badge pb-prep">V+DE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">12</span>
+      <span class="phrase-fr">Les villes américaines dans les quartiers desquels la violence reste particulièrement élevée occupent une place centrale dans le débat sur le contrôle des armes.</span>
+      <span class="phrase-badge pb-prep">V+DE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">13</span>
+      <span class="phrase-fr">La campagne électorale américaine a été marquée par des tensions <span class="dont">dont</span> l'ampleur n'a surpris personne.</span>
+      <span class="phrase-badge pb-whose">WHOSE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">14</span>
+      <span class="phrase-fr">Le second tour de la primaire républicaine opposera deux candidats <span class="dont">dont</span> les visions du pays semblent profondément et durablement inconciliables.</span>
+      <span class="phrase-badge pb-whose">WHOSE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">15</span>
+      <span class="phrase-fr">Le Canada connaît une crise institutionnelle <span class="dont">dont</span> les conséquences inquiètent les investisseurs étrangers.</span>
+      <span class="phrase-badge pb-whose">WHOSE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">16</span>
+      <span class="phrase-fr">Les Canadiens se souviennent encore des scandales de corruption <span class="dont">dont</span> plusieurs anciens ministres ont été accusés.</span>
+      <span class="phrase-badge pb-prep">V+DE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">17</span>
+      <span class="phrase-fr">Les trente-cinq candidats aux élections fédérales canadiennes <span class="dont">dont</span> plusieurs étaient pratiquement inconnus du grand public montrent à quel point la fragmentation politique est réelle.</span>
+      <span class="phrase-badge pb-ofwhich">OF WHICH/WHOM</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">18</span>
+      <span class="phrase-fr">Beaucoup d'électeurs australiens <span class="dont">dont</span> les médias analysent le comportement se disent méfiants envers la classe politique traditionnelle.</span>
+      <span class="phrase-badge pb-whose">WHOSE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">19</span>
+      <span class="phrase-fr">Le Royaume-Uni traverse une instabilité politique <span class="dont">dont</span> la gravité décourage parfois les investisseurs étrangers.</span>
+      <span class="phrase-badge pb-whose">WHOSE</span>
+    </div>
+    <div class="phrase-item">
+      <span class="phrase-num">20</span>
+      <span class="phrase-fr">Les réformes constitutionnelles <span class="dont">dont</span> rêvent certains élus américains inquiètent ceux qui craignent une concentration excessive du pouvoir.</span>
+      <span class="phrase-badge pb-prep">V+DE</span>
+    </div>
+
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('cours',document.querySelectorAll('.module-tab')[0])">← Le DONT</button>
+    <button class="btn btn-primary" onclick="showMod('exercices',document.querySelectorAll('.module-tab')[2])">Suivant : Exercices →</button>
+  </div>
+</div>
+
+<!-- ═══ MODULE 3 — EXERCICES ══════════════════════════════ -->
+<div id="mod-exercices" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 3 — Pratique</div>
+    <h2>Exercices — identifier, choisir, traduire</h2>
+  </div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">QCM</span><h4>Identifier la fonction de <em>dont</em> et choisir la bonne traduction</h4></div>
+    <div class="exercise-body">
+      <div id="ex-qcm"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkQcm()">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetQcm()">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-qcm"></div>
+    </div>
+  </div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Thème</span><h4>Traduire en anglais — 10 phrases choisies parmi les 20</h4></div>
+    <div class="exercise-body">
+      <div id="ex-theme"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="revealTheme()">Voir les corrections</button>
+        <button class="btn btn-ghost" onclick="resetTheme()">Recommencer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('phrases',document.querySelectorAll('.module-tab')[1])">← Les 20 phrases</button>
+    <span></span>
+  </div>
+</div>
+
+</div>
+
+<script>
+const QCM = [
+  {q:"Phrase 3 — 'La popularité <u>dont</u> jouit encore Boris Johnson…' — Fonction de <em>dont</em> ?",
+   opts:["Of which (parmi lesquels)","Whose (possession — la popularité de Boris Johnson)","That he talks about (verbe + prép.)","That he is proud of (adjectif + prép.)"], ans:1,
+   note:"jouir DE quelque chose → construction avec DE, mais ici dont = la popularité DE Boris Johnson = possession → WHOSE. 'Boris Johnson whose popularity...'"},
+  {q:"Phrase 5 — 'un programme politique <u>dont</u> les adversaires dénoncent les dérives…' — Traduction ?",
+   opts:["a programme of which the opponents denounce the drifts","a programme whose opponents denounce the authoritarian drifts","a programme that the opponents denounce of","a programme of whom the opponents denounce"], ans:1,
+   note:"dont = les adversaires DU programme = possession → WHOSE. 'a programme whose opponents...'"},
+  {q:"Phrase 6 — 'la stabilité <u>dont</u> le Royaume-Uni avait longtemps joui' — Traduction ?",
+   opts:["the stability whose the UK had long enjoyed","the stability that the UK had long enjoyed","the stability of which the UK had long enjoyed","the stability enjoyed of the UK"], ans:1,
+   note:"jouir DE → verbe + préposition. En anglais : 'enjoy' n'a pas besoin de préposition → 'the stability that the UK had long enjoyed'."},
+  {q:"Phrase 9 — 'Les réformes <u>dont</u> le gouvernement a besoin…' — Traduction ?",
+   opts:["The reforms whose the government needs","The reforms that the government needs","The reforms of which the government needs","The reforms the government needs of"], ans:1,
+   note:"avoir besoin DE → need (sans préposition en anglais). 'The reforms that the government needs' — pas de préposition finale."},
+  {q:"Phrase 10 — 'Les vingt candidats <u>dont</u> cinq seulement dépassaient les 5%…' — Traduction ?",
+   opts:["whose five only exceeded 5%","that five of them exceeded 5%","of whom only five exceeded 5%","of which five seulement exceeded 5%"], ans:2,
+   note:"dont = cinq parmi eux = of whom (personnes) / of which (choses). Ici, candidats = personnes → OF WHOM. Toujours en début de proposition."},
+  {q:"Phrase 11 — 'une période de polarisation <u>dont</u> les analystes ne cessent de parler…' — Traduction ?",
+   opts:["a period of polarisation whose analysts keep talking","a period of polarisation that analysts keep talking about","a period of polarisation of which analysts keep talking","a period of polarisation that analysts cannot stop talking of"], ans:1,
+   note:"parler DE → talk about. La préposition 'about' reste en fin de proposition relative. 'that analysts keep talking about.'"},
+  {q:"Phrase 13 — 'des tensions <u>dont</u> l'ampleur n'a surpris personne' — Traduction ?",
+   opts:["tensions of which the scale surprised nobody","tensions that the scale surprised nobody","tensions whose scale surprised nobody","tensions of whom the scale surprised nobody"], ans:2,
+   note:"dont = l'ampleur DES tensions = possession → WHOSE. 'tensions whose scale surprised nobody.'"},
+  {q:"Phrase 16 — 'des scandales de corruption <u>dont</u> plusieurs anciens ministres ont été accusés…' — Traduction ?",
+   opts:["corruption scandals whose several former ministers were accused","corruption scandals that several former ministers were accused of","corruption scandals of whom several ministers were accused","corruption scandals of which several ministers have been accused of"], ans:1,
+   note:"être accusé DE → be accused of. La préposition 'of' reste en fin. 'scandals that several former ministers were accused of.'"},
+  {q:"Phrase 17 — 'trente-cinq candidats <u>dont</u> plusieurs étaient pratiquement inconnus…' — Traduction ?",
+   opts:["thirty-five candidates whose several were practically unknown","thirty-five candidates that several were unknown","thirty-five candidates of whom several were practically unknown","thirty-five candidates of which several were practically unknown"], ans:2,
+   note:"dont = plusieurs PARMI EUX = of whom (personnes). 'thirty-five candidates of whom several were practically unknown.'"},
+  {q:"Phrase 20 — 'Les réformes constitutionnelles <u>dont</u> rêvent certains élus…' — Traduction ?",
+   opts:["The constitutional reforms whose some elected officials dream","The constitutional reforms that some elected officials dream of","The constitutional reforms of which some officials are dreaming","B et C sont toutes deux correctes"], ans:3,
+   note:"rêver DE → dream of. 'The reforms that some officials dream of' (registre courant) ou 'of which some officials dream' (registre soutenu). Les deux sont corrects."},
+];
+
+const THEME = [
+  {fr:"La popularité dont jouit encore Boris Johnson au sein d'une partie de l'électorat conservateur explique en partie les divisions du parti.",
+   ans:"The popularity that Boris Johnson still enjoys among a section of the Conservative electorate partly explains the party's divisions. / Boris Johnson's enduring popularity among Conservative voters partly explains the party's internal divisions.",
+   note:"jouir DE → enjoy (sans prép.). Dont = possession possible aussi : 'Boris Johnson, whose popularity...'"},
+  {fr:"Les électeurs américains ont soutenu un programme politique dont les adversaires dénoncent les dérives autoritaires.",
+   ans:"American voters backed a political programme whose opponents denounce its authoritarian drifts.",
+   note:"dont = les adversaires DU programme = possession → whose."},
+  {fr:"Les Britanniques étaient fiers de la stabilité institutionnelle dont le Royaume-Uni avait longtemps joui.",
+   ans:"The British were proud of the institutional stability that the United Kingdom had long enjoyed.",
+   note:"jouir DE → enjoy. être fier DE → be proud of (mais ici 'dont' porte sur 'jouir', pas 'fier')."},
+  {fr:"Les réformes dont le gouvernement travailliste a besoin pour redresser les finances publiques divisent profondément l'opinion.",
+   ans:"The reforms that the Labour government needs to restore public finances are deeply divisive.",
+   note:"avoir besoin DE → need (sans préposition en anglais)."},
+  {fr:"Les vingt candidats aux primaires républicaines dont cinq seulement dépassaient les 5% des intentions de vote ont participé au premier débat télévisé.",
+   ans:"The twenty Republican primary candidates, of whom only five exceeded 5% in the polls, took part in the first televised debate.",
+   note:"dont + nombre = of whom (personnes) / of which (choses). Toujours en début de proposition."},
+  {fr:"Les États-Unis traversent une période de polarisation politique dont les analystes ne cessent de parler depuis l'élection de 2016.",
+   ans:"The United States is going through a period of political polarisation that analysts have not stopped talking about since the 2016 election.",
+   note:"parler DE → talk about. Préposition 'about' en fin de proposition relative."},
+  {fr:"La campagne électorale américaine a été marquée par des tensions dont l'ampleur n'a surpris personne.",
+   ans:"The American electoral campaign was marked by tensions whose scale surprised nobody.",
+   note:"dont = l'ampleur DES tensions = possession → whose."},
+  {fr:"Les Canadiens se souviennent encore des scandales de corruption dont plusieurs anciens ministres ont été accusés.",
+   ans:"Canadians still remember the corruption scandals that several former ministers were accused of.",
+   note:"être accusé DE → be accused of. Préposition 'of' en fin de proposition."},
+  {fr:"Le Royaume-Uni traverse une instabilité politique dont la gravité décourage parfois les investisseurs étrangers.",
+   ans:"The United Kingdom is experiencing a period of political instability whose severity sometimes discourages foreign investors.",
+   note:"dont = la gravité DE l'instabilité = possession → whose."},
+  {fr:"Les réformes constitutionnelles dont rêvent certains élus américains inquiètent ceux qui craignent une concentration excessive du pouvoir.",
+   ans:"The constitutional reforms that some American elected officials dream of worry those who fear an excessive concentration of power. / The constitutional reforms of which some American officials dream worry those who fear an excessive concentration of power.",
+   note:"rêver DE → dream of. Deux constructions possibles selon le registre."},
+];
+
+function showMod(mod,triggerEl){
+  document.querySelectorAll('.module-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.module-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('mod-'+mod).classList.add('active');
+  if(triggerEl) triggerEl.classList.add('active');
+  return false;
+}
+
+function renderQcm(){
+  const c=document.getElementById('ex-qcm');
+  if(c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=QCM.map((item,i)=>`
+    <div class="quiz-item">
+      <div class="q-num">Question ${i+1}</div>
+      <div class="q-text">${item.q}</div>
+      <div class="mcq-options">${item.opts.map((o,j)=>`<label class="mcq-opt" data-q="${i}" data-opt="${j}" onclick="selectMcq(this)"><span>${o}</span></label>`).join('')}</div>
+      <div class="feedback" id="fb-qcm-${i}"></div>
+    </div>`).join('');
+}
+
+function renderTheme(){
+  const c=document.getElementById('ex-theme');
+  if(c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=THEME.map((item,i)=>`
+    <div class="quiz-item">
+      <div class="q-num">Phrase ${i+1}</div>
+      <div class="q-text" style="font-style:italic;color:var(--ink2);background:var(--bg2);padding:.5rem .8rem;border-radius:4px;margin-bottom:.5rem">${item.fr}</div>
+      <textarea class="theme-input" id="theme-${i}" placeholder="Ta traduction…" rows="2"></textarea>
+      <div class="feedback" id="fb-theme-${i}"></div>
+    </div>`).join('');
+}
+
+function selectMcq(el){
+  document.querySelectorAll(`[data-q="${el.dataset.q}"]`).forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function checkQcm(){
+  let correct=0;
+  QCM.forEach((item,i)=>{
+    const opts=document.querySelectorAll(`[data-q="${i}"]`);
+    const fb=document.getElementById('fb-qcm-'+i);
+    let chosen=null; opts.forEach(o=>{if(o.classList.contains('selected')) chosen=parseInt(o.dataset.opt)});
+    opts.forEach(o=>o.classList.remove('correct','incorrect'));
+    if(chosen===null){fb.className='feedback show ko';fb.innerHTML='Sélectionne une réponse.';return}
+    if(chosen===item.ans){opts[chosen].classList.add('correct');fb.className='feedback show ok';fb.innerHTML=`✓ Correct ! ${item.note}`;correct++}
+    else{opts[chosen].classList.add('incorrect');opts[item.ans].classList.add('correct');fb.className='feedback show ko';fb.innerHTML=`✗ Réponse : <span class="al">${item.opts[item.ans]}</span>. ${item.note}`}
+  });
+  const s=document.getElementById('score-qcm');
+  const pct=Math.round(correct/QCM.length*100);
+  const msg=pct>=80?'🎉 Excellent !':pct>=60?'👍 Pas mal !':'💪 Relis le cours.';
+  s.className='score-block show';
+  s.innerHTML=`<div class="score-number">${correct}/${QCM.length}</div><div class="score-label">${pct}%</div><div class="score-msg">${msg}</div>`;
+}
+
+function resetQcm(){const c=document.getElementById('ex-qcm');c.dataset.rendered='';renderQcm();document.getElementById('score-qcm').className='score-block'}
+
+function revealTheme(){
+  THEME.forEach((item,i)=>{
+    const fb=document.getElementById('fb-theme-'+i);
+    fb.className='feedback show ok';
+    fb.innerHTML=`<span class="al">Correction :</span> ${item.ans}<br><span style="font-size:.78rem;color:#5a8a5a;margin-top:.2rem;display:block">📌 ${item.note}</span>`;
+  });
+}
+
+function resetTheme(){const c=document.getElementById('ex-theme');c.dataset.rendered='';renderTheme()}
+
+window.onload=function(){renderQcm();renderTheme()};
+</script>
+</body>
+</html>
